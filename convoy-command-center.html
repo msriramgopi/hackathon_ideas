@@ -1,0 +1,365 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#0A0E0D;
+    --panel:#121815;
+    --panel-2:#161D19;
+    --hairline:#223028;
+    --amber:#F2A93B;
+    --green:#35C773;
+    --red:#E8443F;
+    --text:#EAF2EC;
+    --muted:#7C9088;
+  }
+  *{box-sizing:border-box;}
+  #ecc-root{
+    font-family:'Inter',sans-serif;
+    background:var(--bg-deep);
+    color:var(--text);
+    padding:20px;
+    border-radius:14px;
+    line-height:1.5;
+  }
+  .ecc-mono{font-family:'JetBrains Mono',monospace;}
+  .ecc-head{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+  #ecc-root .ecc-topbar{
+    display:flex;justify-content:space-between;align-items:center;
+    border-bottom:1px solid var(--hairline);
+    padding-bottom:14px;margin-bottom:18px;
+  }
+  #ecc-root .ecc-title{font-size:22px;letter-spacing:0.06em;}
+  #ecc-root .ecc-title span{color:var(--amber);}
+  #ecc-root .ecc-sub{font-size:12px;color:var(--muted);margin-top:2px;letter-spacing:0.03em;}
+  #ecc-root .ecc-status{display:flex;gap:18px;align-items:center;font-size:12px;color:var(--muted);}
+  #ecc-root .ecc-dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;margin-right:6px;box-shadow:0 0 6px var(--green);}
+  #ecc-root .ecc-clock{font-size:14px;color:var(--text);}
+
+  #ecc-root .ecc-corridor{
+    background:var(--panel);border:1px solid var(--hairline);border-radius:10px;
+    padding:18px 22px 22px;margin-bottom:18px;position:relative;
+  }
+  #ecc-root .ecc-corridor-label{font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:14px;}
+  #ecc-root .ecc-corridor-track{position:relative;height:74px;}
+  #ecc-root .ecc-corridor-line{position:absolute;top:37px;left:20px;right:20px;height:2px;background:var(--hairline);}
+  #ecc-root .ecc-node-wrap{position:absolute;top:0;transform:translateX(-50%);text-align:center;width:70px;}
+  #ecc-root .ecc-node{
+    width:22px;height:22px;border-radius:50%;margin:26px auto 8px;
+    background:var(--red);transition:background .35s, box-shadow .35s;
+    box-shadow:0 0 0 rgba(0,0,0,0);
+  }
+  #ecc-root .ecc-node.is-green{background:var(--green);box-shadow:0 0 12px var(--green);}
+  #ecc-root .ecc-node.is-amber{background:var(--amber);box-shadow:0 0 10px var(--amber);}
+  #ecc-root .ecc-node-name{font-size:11px;color:var(--muted);}
+  #ecc-root .ecc-amb-icon{position:absolute;top:24px;font-size:16px;transition:left 0.6s linear;}
+
+  #ecc-root .ecc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px;}
+  #ecc-root .ecc-card{background:var(--panel);border:1px solid var(--hairline);border-radius:10px;padding:14px;}
+  #ecc-root .ecc-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+  #ecc-root .ecc-card-name{font-size:14px;font-weight:600;}
+  #ecc-root .ecc-cam{
+    background:#000;border:1px solid var(--hairline);border-radius:6px;height:64px;
+    display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:10px;
+    letter-spacing:0.05em;position:relative;overflow:hidden;margin-bottom:10px;
+  }
+  #ecc-root .ecc-cam::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,0.02) 0 2px,transparent 2px 4px);}
+  #ecc-root .ecc-cam.is-detect{color:var(--green);}
+  #ecc-root .ecc-cam.is-flag{color:var(--red);}
+  #ecc-root .ecc-signal-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;color:var(--muted);}
+  #ecc-root .ecc-light{width:12px;height:12px;border-radius:50%;background:var(--red);}
+  #ecc-root .ecc-light.is-green{background:var(--green);box-shadow:0 0 8px var(--green);}
+  #ecc-root button{
+    font-family:'Inter',sans-serif;font-size:12px;font-weight:500;
+    background:transparent;color:var(--text);border:1px solid var(--hairline);
+    border-radius:6px;padding:7px 10px;cursor:pointer;width:100%;margin-top:4px;
+    transition:background .15s,border-color .15s;
+  }
+  #ecc-root button:hover{background:var(--panel-2);border-color:var(--muted);}
+  #ecc-root button.ecc-btn-danger:hover{border-color:var(--red);color:var(--red);}
+
+  #ecc-root .ecc-lower{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;}
+  @media (max-width:720px){#ecc-root .ecc-lower{grid-template-columns:1fr;}}
+  #ecc-root .ecc-panel{background:var(--panel);border:1px solid var(--hairline);border-radius:10px;padding:16px;}
+  #ecc-root .ecc-panel h3{font-family:'Barlow Condensed',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;font-size:15px;margin:0 0 12px;}
+  #ecc-root .ecc-log{max-height:230px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;}
+  #ecc-root .ecc-log-item{border-left:2px solid var(--hairline);padding:6px 10px;font-size:12px;}
+  #ecc-root .ecc-log-item.t-ambulance{border-color:var(--green);}
+  #ecc-root .ecc-log-item.t-rash{border-color:var(--red);}
+  #ecc-root .ecc-log-time{color:var(--muted);font-size:10px;}
+  #ecc-root .ecc-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+  #ecc-root .ecc-metric{background:var(--panel-2);border-radius:8px;padding:10px 12px;}
+  #ecc-root .ecc-metric-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;}
+  #ecc-root .ecc-metric-val{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:700;margin-top:2px;}
+  #ecc-root .ecc-empty{color:var(--muted);font-size:12px;text-align:center;padding:20px 0;}
+</style>
+
+<div id="ecc-root">
+  <div class="ecc-topbar">
+    <div>
+      <div class="ecc-title ecc-head"><span>ARTERY</span> // Emergency Convoy Control</div>
+      <div class="ecc-sub">Main Street Corridor &middot; Signal Preemption &amp; Incident Watch</div>
+    </div>
+    <div class="ecc-status">
+      <span><span class="ecc-dot"></span>Corridor online</span>
+      <span class="ecc-clock ecc-mono" id="ecc-clock">--:--:--</span>
+    </div>
+  </div>
+
+  <div class="ecc-corridor">
+    <div class="ecc-corridor-label">Green-wave corridor &mdash; junctions A through E</div>
+    <div class="ecc-corridor-track" id="ecc-corridor-track">
+      <div class="ecc-corridor-line"></div>
+    </div>
+  </div>
+
+  <div class="ecc-grid" id="ecc-grid"></div>
+
+  <div class="ecc-lower">
+    <div class="ecc-panel">
+      <h3>Live incident log</h3>
+      <div class="ecc-log" id="ecc-log"><div class="ecc-empty">No events yet. Trigger a simulation above.</div></div>
+    </div>
+    <div class="ecc-panel">
+      <h3>Today's report</h3>
+      <div class="ecc-metrics">
+        <div class="ecc-metric"><div class="ecc-metric-label">Convoys cleared</div><div class="ecc-metric-val" id="ecc-m-amb">0</div></div>
+        <div class="ecc-metric"><div class="ecc-metric-label">Rash driving</div><div class="ecc-metric-val" id="ecc-m-rash">0</div></div>
+        <div class="ecc-metric"><div class="ecc-metric-label">Avg overspeed</div><div class="ecc-metric-val" id="ecc-m-speed">0</div></div>
+      </div>
+      <div style="position:relative;height:170px;">
+        <canvas id="ecc-chart" role="img" aria-label="Bar chart of ambulance convoys versus rash driving incidents per junction">Chart showing incident counts per junction.</canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+(function(){
+  var JUNCTIONS = [
+    {id:'A', name:'Junction A - Hospital Rd'},
+    {id:'B', name:'Junction B - Market Sq'},
+    {id:'C', name:'Junction C - Ring Road'},
+    {id:'D', name:'Junction D - College Gate'},
+    {id:'E', name:'Junction E - Bus Stand'}
+  ];
+  var STORE_KEY = 'artery_events_v1';
+  var events = [];
+  var chart = null;
+  var busy = false;
+
+  function el(sel){ return document.getElementById(sel); }
+
+  function nowStr(){
+    var d = new Date();
+    return d.toLocaleTimeString([], {hour12:false});
+  }
+
+  function tickClock(){
+    el('ecc-clock').textContent = nowStr();
+  }
+  setInterval(tickClock, 1000);
+  tickClock();
+
+  function buildCorridor(){
+    var track = el('ecc-corridor-track');
+    var n = JUNCTIONS.length;
+    JUNCTIONS.forEach(function(j, i){
+      var pct = 8 + (i * (84 / (n - 1)));
+      var wrap = document.createElement('div');
+      wrap.className = 'ecc-node-wrap';
+      wrap.style.left = pct + '%';
+      wrap.innerHTML = '<div class="ecc-node ecc-mono" id="node-' + j.id + '"></div><div class="ecc-node-name">' + j.id + '</div>';
+      track.appendChild(wrap);
+    });
+    var amb = document.createElement('div');
+    amb.className = 'ecc-amb-icon';
+    amb.id = 'ecc-amb-icon';
+    amb.textContent = '';
+    amb.style.left = '8%';
+    amb.style.opacity = '0';
+    track.appendChild(amb);
+  }
+
+  function buildGrid(){
+    var grid = el('ecc-grid');
+    JUNCTIONS.forEach(function(j){
+      var card = document.createElement('div');
+      card.className = 'ecc-card';
+      card.innerHTML =
+        '<div class="ecc-card-top"><div class="ecc-card-name">' + j.name + '</div></div>' +
+        '<div class="ecc-cam" id="cam-' + j.id + '">CAM ' + j.id + ' &middot; live</div>' +
+        '<div class="ecc-signal-row"><span class="ecc-light" id="light-' + j.id + '"></span><span id="light-label-' + j.id + '">Signal red</span></div>' +
+        '<button data-junction="' + j.id + '" class="ecc-btn-amb">Simulate ambulance approach</button>' +
+        '<button data-junction="' + j.id + '" class="ecc-btn-danger ecc-btn-rash">Simulate rash driving</button>';
+      grid.appendChild(card);
+    });
+
+    grid.querySelectorAll('.ecc-btn-amb').forEach(function(btn){
+      btn.addEventListener('click', function(){ runConvoy(btn.getAttribute('data-junction')); });
+    });
+    grid.querySelectorAll('.ecc-btn-rash').forEach(function(btn){
+      btn.addEventListener('click', function(){ flagRashDriving(btn.getAttribute('data-junction')); });
+    });
+  }
+
+  function setSignal(id, state){
+    var node = el('node-' + id);
+    var light = el('light-' + id);
+    var label = el('light-label-' + id);
+    [node, light].forEach(function(elm){ elm.classList.remove('is-green','is-amber'); });
+    if(state === 'green'){ node.classList.add('is-green'); light.classList.add('is-green'); label.textContent = 'Signal green - hold'; }
+    else if(state === 'amber'){ node.classList.add('is-amber'); label.textContent = 'Signal amber'; }
+    else { label.textContent = 'Signal red'; }
+  }
+
+  function setCam(id, mode, text){
+    var cam = el('cam-' + id);
+    cam.classList.remove('is-detect','is-flag');
+    if(mode === 'detect') cam.classList.add('is-detect');
+    if(mode === 'flag') cam.classList.add('is-flag');
+    cam.textContent = text;
+  }
+
+  function resetCam(id){ setCam(id, '', 'CAM ' + id + ' - live'); }
+
+  async function saveEvents(){
+    try{
+      await window.storage.set(STORE_KEY, JSON.stringify(events), false);
+    }catch(e){ console.error('storage set failed', e); }
+  }
+
+  async function loadEvents(){
+    try{
+      var res = await window.storage.get(STORE_KEY, false);
+      if(res && res.value){ events = JSON.parse(res.value); }
+    }catch(e){ events = []; }
+    renderLog();
+    renderMetrics();
+  }
+
+  function addEvent(evt){
+    evt.time = nowStr();
+    events.unshift(evt);
+    if(events.length > 200) events = events.slice(0,200);
+    saveEvents();
+    renderLog();
+    renderMetrics();
+  }
+
+  function renderLog(){
+    var box = el('ecc-log');
+    if(events.length === 0){ box.innerHTML = '<div class="ecc-empty">No events yet. Trigger a simulation above.</div>'; return; }
+    box.innerHTML = events.slice(0,25).map(function(e){
+      var cls = e.type === 'ambulance' ? 't-ambulance' : 't-rash';
+      var text = e.type === 'ambulance'
+        ? 'Ambulance cleared through junction ' + e.junction + ' &middot; corridor preempted'
+        : 'Rash driving flagged at junction ' + e.junction + ' &middot; ' + e.speed + ' km/h in a ' + e.limit + ' zone &middot; plate ' + e.plate;
+      return '<div class="ecc-log-item ' + cls + '"><div class="ecc-log-time ecc-mono">' + e.time + '</div>' + text + '</div>';
+    }).join('');
+  }
+
+  function renderMetrics(){
+    var ambCount = events.filter(function(e){return e.type==='ambulance';}).length;
+    var rashEvents = events.filter(function(e){return e.type==='rash';});
+    var rashCount = rashEvents.length;
+    var avgOver = 0;
+    if(rashCount > 0){
+      var totalOver = rashEvents.reduce(function(s,e){ return s + (e.speed - e.limit); }, 0);
+      avgOver = Math.round(totalOver / rashCount);
+    }
+    el('ecc-m-amb').textContent = ambCount;
+    el('ecc-m-rash').textContent = rashCount;
+    el('ecc-m-speed').textContent = avgOver > 0 ? ('+' + avgOver) : 0;
+    renderChart();
+  }
+
+  function renderChart(){
+    var ctx = el('ecc-chart');
+    var ambByJ = {}, rashByJ = {};
+    JUNCTIONS.forEach(function(j){ ambByJ[j.id]=0; rashByJ[j.id]=0; });
+    events.forEach(function(e){
+      if(e.type==='ambulance') ambByJ[e.junction] = (ambByJ[e.junction]||0)+1;
+      else rashByJ[e.junction] = (rashByJ[e.junction]||0)+1;
+    });
+    var labels = JUNCTIONS.map(function(j){return j.id;});
+    var ambData = labels.map(function(id){return ambByJ[id];});
+    var rashData = labels.map(function(id){return rashByJ[id];});
+
+    if(chart){ chart.data.datasets[0].data = ambData; chart.data.datasets[1].data = rashData; chart.update(); return; }
+
+    chart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [
+          {label:'Ambulance convoys', data: ambData, backgroundColor: '#35C773', borderRadius: 4, maxBarThickness: 20},
+          {label:'Rash driving', data: rashData, backgroundColor: '#E8443F', borderRadius: 4, maxBarThickness: 20}
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: {
+          x: {ticks:{color:'#7C9088'}, grid:{display:false}},
+          y: {ticks:{color:'#7C9088', precision:0}, grid:{color:'#223028'}, beginAtZero:true}
+        },
+        plugins: { legend: { display:false } }
+      }
+    });
+  }
+
+  function sleep(ms){ return new Promise(function(res){ setTimeout(res, ms); }); }
+
+  async function runConvoy(startId){
+    if(busy) return;
+    busy = true;
+    var startIdx = JUNCTIONS.findIndex(function(j){return j.id===startId;});
+    var route = JUNCTIONS.slice(startIdx);
+    var iconEl = el('ecc-amb-icon');
+    iconEl.style.opacity = '1';
+    iconEl.textContent = '\u25B6';
+
+    for(var i=0; i<route.length; i++){
+      var j = route[i];
+      setCam(j.id, 'detect', 'AMBULANCE DETECTED');
+      setSignal(j.id, 'green');
+      var wrap = el('node-' + j.id).parentElement;
+      iconEl.style.left = wrap.style.left;
+      await sleep(1100);
+      setSignal(j.id, 'amber');
+      await sleep(300);
+      setSignal(j.id, 'red');
+      resetCam(j.id);
+    }
+    iconEl.style.opacity = '0';
+    addEvent({type:'ambulance', junction:startId});
+    busy = false;
+  }
+
+  var PLATES = ['AP07 BK 4521','TS09 EE 8830','KA05 MP 1120','MH12 CD 6604','DL8C AF 9931'];
+
+  async function flagRashDriving(id){
+    setCam(id, 'flag', 'OVERSPEED FLAGGED');
+    var limit = 60;
+    var speed = limit + 20 + Math.round(Math.random() * 55);
+    var plate = PLATES[Math.floor(Math.random()*PLATES.length)];
+    setSignal(id, 'amber');
+    await sleep(1300);
+    resetCam(id);
+    setSignal(id, 'red');
+    addEvent({type:'rash', junction:id, speed:speed, limit:limit, plate:plate});
+  }
+
+  JUNCTIONS.forEach(function(j){});
+  buildCorridor();
+  buildGrid();
+  JUNCTIONS.forEach(function(j){ setSignal(j.id, 'red'); });
+  loadEvents();
+})();
+</script>
